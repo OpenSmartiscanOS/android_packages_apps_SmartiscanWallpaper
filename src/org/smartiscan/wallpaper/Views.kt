@@ -91,7 +91,8 @@ class ThumbItem(ctx: Context) : FrameLayout(ctx) {
         clipChildren = false
         clipToPadding = false
 
-        frame.setImageDrawable(null)
+        // A11 iconFrame thumbnail_bg, stretched around the thumbnail (10 px each side, measured on the A11 screenshot)
+        frame.scaleType = ImageView.ScaleType.FIT_XY
         addView(frame, LayoutParams(ctx.d(FRAME_W), ctx.d(FRAME_H), Gravity.CENTER_VERTICAL or Gravity.START).apply { leftMargin = ctx.d(FRAME_LEFT) })
         thumb.scaleType = ImageView.ScaleType.CENTER_CROP
         addView(thumb, LayoutParams(ctx.d(THUMB_W), ctx.d(THUMB_H), Gravity.CENTER_VERTICAL or Gravity.START).apply { leftMargin = ctx.d(THUMB_LEFT) })
@@ -118,7 +119,7 @@ class ThumbItem(ctx: Context) : FrameLayout(ctx) {
         })
 
         arrow.setImageDrawable(ctx.themeDrawable("widget.list.arrow"))
-        addView(arrow, LayoutParams(-2, -2, Gravity.CENTER_VERTICAL or Gravity.END).apply { rightMargin = ctx.d(30) })
+        addView(arrow, LayoutParams(-2, -2, Gravity.CENTER_VERTICAL or Gravity.END).apply { rightMargin = ctx.d(12) })
 
         val tf = ThemeManager.from(ctx)
         frame.setImageDrawable(tf.getDrawable("app.wallpaper.thumb_frame"))
@@ -134,12 +135,12 @@ class ThumbItem(ctx: Context) : FrameLayout(ctx) {
         const val ITEM_HEIGHT = 305
         const val THUMB_W = 132.5f
         const val THUMB_H = 170f
-        const val THUMB_LEFT = 85f
-        const val FRAME_W = 213f
-        const val FRAME_H = 198f
-        const val FRAME_LEFT = 45f
-        const val TEXT_LEFT = 260f
-        const val TEXT_RIGHT = 100f
+        const val THUMB_LEFT = 56f
+        const val FRAME_W = 152f
+        const val FRAME_H = 190f
+        const val FRAME_LEFT = 46f
+        const val TEXT_LEFT = 230f
+        const val TEXT_RIGHT = 164f
     }
 }
 
@@ -179,8 +180,12 @@ class WallCell(ctx: Context) : FrameLayout(ctx) {
         shade.visibility = if (pressed) VISIBLE else GONE
     }
 
-    fun setMark(d: Drawable?) {
-        mark.setImageDrawable(d)
+    /** [fill]: a nine-patch stretched over the whole cell (A11 photo_selected: a white veil with the check in the middle). */
+    fun setMark(d: Drawable?, fill: Boolean = false) {
+        mark.setImageDrawable(null)
+        mark.background = null
+        if (fill) mark.background = d else mark.setImageDrawable(d)
+        mark.layoutParams = LayoutParams(if (fill) -1 else -2, if (fill) -1 else -2, Gravity.CENTER)
         mark.visibility = if (d == null) GONE else VISIBLE
     }
 }

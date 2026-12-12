@@ -82,6 +82,10 @@ class CropActivity : BaseActivity() {
         }
     }
 
+    override fun onInsets(l: Int, t: Int, r: Int, b: Int) {
+        view.setPadding(0, 0, 0, b)
+    }
+
     private fun fail() {
         toast(R.string.crop_failed)
         finish()
@@ -141,16 +145,26 @@ class CropView(ctx: Context) : View(ctx) {
         bmp?.let { setImage(it) }
     }
 
+    override fun setPadding(left: Int, top: Int, right: Int, bottom: Int) {
+        val changed = bottom != paddingBottom
+        super.setPadding(left, top, right, bottom)
+        if (changed && width > 0) {
+            layoutFrame()
+            bmp?.let { setImage(it) }
+        }
+    }
+
     private fun layoutFrame() {
         val margin = context.d(30).toFloat()
         var fw = width - 2 * margin
+        val h = height - paddingBottom
         var fh = fw / aspect
-        if (fh > height - 2 * margin) {
-            fh = height - 2 * margin
+        if (fh > h - 2 * margin) {
+            fh = h - 2 * margin
             fw = fh * aspect
         }
         if (fw <= 0 || fh <= 0) return
-        frame.set((width - fw) / 2, (height - fh) / 2, (width + fw) / 2, (height + fh) / 2)
+        frame.set((width - fw) / 2, (h - fh) / 2, (width + fw) / 2, (h + fh) / 2)
     }
 
     private fun coverScale(b: Bitmap) = max(frame.width() / b.width, frame.height() / b.height)

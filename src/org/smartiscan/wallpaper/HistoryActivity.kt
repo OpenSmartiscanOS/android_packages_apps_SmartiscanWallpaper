@@ -111,7 +111,8 @@ class HistoryActivity : GridActivity() {
         val uri = items[position - 1]
         loadInto(cell, uri)
         if (editing) {
-            cell.setMark(themeDrawable(if (uri in selected) "app.wallpaper.select_on" else "app.wallpaper.select_off"))
+            val on = uri in selected
+            cell.setMark(themeDrawable(if (on) "app.wallpaper.select_on" else "app.wallpaper.select_off"), fill = on)
         } else {
             cell.setMark(null)
         }

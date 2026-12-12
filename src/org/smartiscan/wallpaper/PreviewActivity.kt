@@ -80,7 +80,7 @@ class PreviewActivity : BaseActivity() {
         frame.scaleType = ImageView.ScaleType.FIT_XY
         frame.setImageDrawable(ThemeManager.from(this).getDrawable("app.wallpaper.device_frame"))
         frame.isClickable = false
-        root.addView(frame, RelativeLayout.LayoutParams(d(714), d(1604)))
+        root.addView(frame, RelativeLayout.LayoutParams(d(FRAME_W), d(FRAME_H)))
 
         strip = LinearLayout(this)
         strip.orientation = LinearLayout.HORIZONTAL
@@ -92,7 +92,7 @@ class PreviewActivity : BaseActivity() {
         val sliderBg = ThemeManager.from(this).getDrawable("app.wallpaper.slider_bg")
         if (sliderBg != null) stripBox.background = sliderBg else stripBox.setBackgroundColor(0xFFFAFAFA.toInt())
         stripBox.addView(hsv, FrameLayout.LayoutParams(-1, -1))
-        root.addView(stripBox, RelativeLayout.LayoutParams(-1, d(317)).apply { addRule(RelativeLayout.ALIGN_PARENT_BOTTOM) })
+        root.addView(stripBox, RelativeLayout.LayoutParams(-1, d(STRIP_H)).apply { addRule(RelativeLayout.ALIGN_PARENT_BOTTOM) })
         buildStrip()
 
         root.removeView(header)
@@ -100,13 +100,21 @@ class PreviewActivity : BaseActivity() {
         root.addOnLayoutChangeListener { _, l, t, r, b, ol, ot, or2, ob -> if (r - l != or2 - ol || b - t != ob - ot) place() }
         header.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> place() }
         select(index, false)
+        // A11 hides the navigation bar on this page (systemUiVisibility 5894). On A16 that shows the native
+        // "full screen" confirmation, so the gesture bar stays and the strip grows by its height; the status bar
+        // is hidden in full screen only.
+        window.insetsController?.systemBarsBehavior = android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
     }
 
     override fun onInsets(l: Int, t: Int, r: Int, b: Int) {
-        stripBox.layoutParams = (stripBox.layoutParams as RelativeLayout.LayoutParams).apply { height = d(317) + b }
-        stripBox.setPadding(0, 0, 0, 0)
+        // the header keeps the status bar height while the status bar is hidden in full screen
+        if (full && t == 0) header.setPadding(header.paddingLeft, statusTop, header.paddingRight, 0) else statusTop = t
+        stripBox.layoutParams = (stripBox.layoutParams as RelativeLayout.LayoutParams).apply { height = d(STRIP_H) + b }
+        stripBox.setPadding(0, 0, 0, b)
         place()
     }
+
+    private var statusTop = 0
 
     private fun buildStrip() {
         val w = d(105)
@@ -138,15 +146,15 @@ class PreviewActivity : BaseActivity() {
         if (rw == 0 || rh == 0) return
         val top = header.bottom
         val bottom = rh - stripBox.layoutParams.height
-        val fw = d(714)
-        val fh = d(1604)
+        val fw = d(FRAME_W)
+        val fh = d(FRAME_H)
         val fx = (rw - fw) / 2
         val fy = top + maxOf(0, (bottom - top - fh) / 2)
         frame.layoutParams = (frame.layoutParams as RelativeLayout.LayoutParams).apply { leftMargin = fx; topMargin = fy; width = fw; height = fh }
-        holeX = (fx + d(43)).toFloat()
-        holeY = (fy + d(122)).toFloat()
-        holeW = d(627.5f).toFloat()
-        holeH = d(1357).toFloat()
+        holeX = (fx + d((FRAME_W - HOLE_W) / 2)).toFloat()
+        holeY = (fy + d(HOLE_TOP)).toFloat()
+        holeW = d(HOLE_W).toFloat()
+        holeH = d(HOLE_H).toFloat()
         apply(f)
     }
 
@@ -170,6 +178,9 @@ class PreviewActivity : BaseActivity() {
     private fun setFull(on: Boolean) {
         if (on == full) return
         full = on
+        window.insetsController?.let {
+            if (on) it.hide(android.view.WindowInsets.Type.statusBars()) else it.show(android.view.WindowInsets.Type.statusBars())
+        }
         fullAnim?.cancel()
         val a = ValueAnimator.ofFloat(f, if (on) 1f else 0f).setDuration(300)
         a.interpolator = DecelerateInterpolator(1.5f)
@@ -247,5 +258,15 @@ class PreviewActivity : BaseActivity() {
                 }
             }
         }
+    }
+
+    companion object {
+        // A11 lockscreen_preview_* dimens (R2 = DARWIN class), design px
+        const val FRAME_W = 719f
+        const val FRAME_H = 1604f
+        const val HOLE_W = 627.5f
+        const val HOLE_H = 1357f
+        const val HOLE_TOP = 122f
+        const val STRIP_H = 317.5f
     }
 }

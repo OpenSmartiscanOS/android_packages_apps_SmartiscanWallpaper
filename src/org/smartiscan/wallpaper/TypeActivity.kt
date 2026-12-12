@@ -103,9 +103,10 @@ class TypeActivity : BaseActivity() {
         box.clipChildren = false
         val title = TextView(this)
         title.setText(R.string.freq_title)
-        title.designSize(30f)
-        title.typeface = Fonts.typeface(this, Fonts.WEIGHT_REGULAR)
-        title.setTextColor(0x80000000.toInt())
+        // A11 SettingItemTitleStyle
+        title.designSize(33.75f)
+        title.typeface = Fonts.typeface(this, Fonts.WEIGHT_MEDIUM)
+        title.setTextColor(0x99000000.toInt())
         title.gravity = Gravity.CENTER_VERTICAL
         box.addView(title, LinearLayout.LayoutParams(-2, d(46)).apply { leftMargin = d(42.5f); topMargin = d(36); bottomMargin = d(9) })
         val names = intArrayOf(R.string.freq_0, R.string.freq_15, R.string.freq_30, R.string.freq_60, R.string.freq_120, R.string.freq_240, R.string.freq_480, R.string.freq_1440)
@@ -145,17 +146,14 @@ class TypeActivity : BaseActivity() {
         box.visibility = View.VISIBLE
         val a = ValueAnimator.ofFloat(if (on) 0f else 1f, if (on) 1f else 0f).setDuration(300)
         a.interpolator = AccelerateDecelerateInterpolator()
-        var last = if (on) 0 else full
+        val startScroll = scroll.scrollY
         a.addUpdateListener {
             val f = it.animatedValue as Float
             val h = (full * f).toInt()
             box.alpha = f
             box.layoutParams = box.layoutParams.apply { height = h }
-            if (on) {
-                val dy = h - last
-                if (dy > 0 && scroll.scrollY + dy <= switchTop) scroll.scrollBy(0, dy) else if (scroll.scrollY < switchTop) scroll.scrollTo(0, switchTop)
-            }
-            last = h
+            // A11: the scroll follows the growth until the switch row reaches the title bar
+            if (on) scroll.post { scroll.scrollTo(0, minOf(switchTop, startScroll + h).coerceAtLeast(startScroll)) }
         }
         a.addListener(object : android.animation.AnimatorListenerAdapter() {
             override fun onAnimationEnd(animation: android.animation.Animator) {

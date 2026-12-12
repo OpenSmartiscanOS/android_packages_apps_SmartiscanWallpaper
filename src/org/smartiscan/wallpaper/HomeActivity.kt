@@ -56,7 +56,9 @@ class HomeActivity : BaseActivity() {
         val h = d(ThumbItem.THUMB_H)
         Images.async {
             val b = try {
-                WallpaperManager.getInstance(app).getWallpaperFile(which)?.use { p ->
+                // no separate lock wallpaper: the lock screen shows the system one
+                val wm = WallpaperManager.getInstance(app)
+                (wm.getWallpaperFile(which) ?: wm.getWallpaperFile(WallpaperManager.FLAG_SYSTEM))?.use { p ->
                     val bytes = java.io.FileInputStream(p.fileDescriptor).readBytes()
                     Images.decodeBytes(bytes, w, h)
                 }
