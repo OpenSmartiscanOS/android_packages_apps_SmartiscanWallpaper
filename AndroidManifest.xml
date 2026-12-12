@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.smartiscan.wallpaper">
+
+    <!-- Read and write of the wallpaper history provider, and the external wallpaper broadcast. -->
+    <permission
+        android:name="org.smartiscan.permission.WALLPAPER_HISTORY"
+        android:protectionLevel="signature|privileged" />
+
+    <uses-permission android:name="org.smartiscan.permission.WALLPAPER_HISTORY" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER_HINTS" />
+    <uses-permission android:name="android.permission.READ_WALLPAPER_INTERNAL" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_launcher"
+        android:name=".WallpaperApp"
+        android:supportsRtl="false"
+        android:directBootAware="true"
+        android:theme="@style/WallpaperTheme">
+
+        <provider
+            android:name=".WallpaperProvider"
+            android:authorities="org.smartiscan.wallpaper"
+            android:exported="true"
+            android:directBootAware="true"
+            android:multiprocess="false"
+            android:readPermission="org.smartiscan.permission.WALLPAPER_HISTORY"
+            android:writePermission="org.smartiscan.permission.WALLPAPER_HISTORY" />
+
+        <receiver
+            android:name=".ExternalWallpaperReceiver"
+            android:exported="true"
+            android:directBootAware="true"
+            android:permission="org.smartiscan.permission.WALLPAPER_HISTORY">
+            <intent-filter>
+                <action android:name="org.smartiscan.wallpaper.action.EXTERNAL_WALLPAPER_SET" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Not a launcher icon: the Settings app is not ours yet, so the pages live here.
+             Start it with: am start -n org.smartiscan.wallpaper/.HomeActivity -->
+        <activity
+            android:name=".HomeActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="smartisanos.intent.action.SET_WALLPAPER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".TypeActivity" android:exported="true" android:taskAffinity=""
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboardHidden">
+            <intent-filter>
+                <action android:name="org.smartiscan.wallpaper.action.LOCK_WALLPAPER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="org.smartiscan.wallpaper.action.DESKTOP_WALLPAPER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".BuiltinActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboardHidden" />
+        <activity android:name=".HistoryActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboardHidden" />
+        <activity android:name=".PreviewActivity" android:exported="false"
+            android:theme="@style/WallpaperTheme.Preview"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboardHidden" />
+        <activity android:name=".CropActivity" android:exported="false"
+            android:theme="@style/WallpaperTheme.Preview"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboardHidden" />
+
+        <uses-library android:name="org.smartiscan.ui" />
+        <uses-library android:name="org.smartiscan.sdk" />
+    </application>
+</manifest>

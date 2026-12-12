@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privileged permissions of the Smartiscan wallpaper app (P1.4w). -->
+<permissions>
+    <privapp-permissions package="org.smartiscan.wallpaper">
+        <!-- smartiscan_wallpaper_* and smartiscan_keyguard_four_finger live in Settings.Secure -->
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+        <!-- read the wallpaper another app set (EXTERNAL_WALLPAPER_SET) and show the current ones -->
+        <permission name="android.permission.READ_WALLPAPER_INTERNAL" />
+    </privapp-permissions>
+</permissions>

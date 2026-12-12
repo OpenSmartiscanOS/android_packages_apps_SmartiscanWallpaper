@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">壁纸设置</string>
+    <string name="home_title">主题、壁纸、图标</string>
+    <string name="lock_title">锁屏壁纸</string>
+    <string name="lock_sub">设置锁屏界面的壁纸</string>
+    <string name="desktop_title">桌面壁纸</string>
+    <string name="desktop_sub">设置当前桌面背景壁纸</string>
+    <string name="builtin_title">系统内建壁纸</string>
+    <string name="builtin_sub_lock">选择系统壁纸设置为锁屏壁纸</string>
+    <string name="builtin_sub_desktop">选择系统壁纸设置为桌面壁纸</string>
+    <string name="history_title">手动设置过的壁纸</string>
+    <string name="history_sub_lock">手动设置过的壁纸会出现在这里，你也可以将相册中的图片设置为锁屏壁纸</string>
+    <string name="history_sub_desktop">手动设置过的壁纸会出现在这里，你也可以将相册中的图片设置为桌面壁纸</string>
+    <string name="four_finger">四指横划切换锁屏壁纸</string>
+    <string name="four_finger_tip">你可以在锁屏界面通过四指横划来切换锁屏壁纸</string>
+    <string name="auto_switch">自动更换锁屏壁纸</string>
+    <string name="auto_switch_tip">开启后，系统将自动更换锁屏壁纸</string>
+    <string name="freq_title">壁纸更换频率</string>
+    <string name="freq_0">每次亮屏</string>
+    <string name="freq_15">15 分钟</string>
+    <string name="freq_30">30 分钟</string>
+    <string name="freq_60">1 小时</string>
+    <string name="freq_120">2 小时</string>
+    <string name="freq_240">4 小时</string>
+    <string name="freq_480">8 小时</string>
+    <string name="freq_1440">24 小时</string>
+    <string name="blur">桌面壁纸模糊效果</string>
+    <string name="preview_title">壁纸预览</string>
+    <string name="use">设定</string>
+    <string name="add_wallpaper">添加壁纸</string>
+    <string name="lock_set">锁屏壁纸设定成功</string>
+    <string name="desktop_set">桌面壁纸设置成功</string>
+    <string name="set_failed">壁纸设定失败</string>
+    <string name="current_cannot_delete">当前壁纸不能被删除</string>
+    <string name="reminder">提示</string>
+    <string name="stop_auto_msg">当前处于“自动更换壁纸”模式，是否停止“自动模式”，并手动选择壁纸</string>
+    <string name="cancel">取消</string>
+    <string name="ok">确定</string>
+    <string name="builtin_empty">没有内建壁纸，请安装带有壁纸的主题</string>
+    <string name="crop_title">裁剪</string>
+    <string name="crop_done">完成</string>
+    <string name="crop_failed">无法打开这张图片</string>
+    <string name="desc_selected">已选中</string>
+</resources>

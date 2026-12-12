@@ -1,0 +1,39 @@
+// P1.4w: org.smartiscan.wallpaper, a rewrite of the A11 wallpaper app (SmartisanWallpaperProvider):
+// history provider, lock / desktop wallpaper pages, built-in and previous wallpapers, preview, crop.
+// Public API only (sdk_version: current) plus the Smartiscan SDK and design system libraries.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+android_app {
+    name: "SmartiscanWallpaper",
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "36",
+    libs: [
+        "org.smartiscan.ui.stubs",
+        "org.smartiscan.sdk.stubs",
+    ],
+    uses_libs: [
+        "org.smartiscan.ui",
+        "org.smartiscan.sdk",
+    ],
+    system_ext_specific: true,
+    privileged: true,
+    // platform signature: SystemUI and system_server get WALLPAPER_HISTORY by signature
+    certificate: "platform",
+    required: ["privapp-permissions-org.smartiscan.wallpaper.xml"],
+    optimize: {
+        enabled: false,
+    },
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-org.smartiscan.wallpaper.xml",
+    src: "privapp-permissions-org.smartiscan.wallpaper.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}

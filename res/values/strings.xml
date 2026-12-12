@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">桌布設定</string>
+    <string name="home_title">主題、桌布、圖示</string>
+    <string name="lock_title">鎖屏桌布</string>
+    <string name="lock_sub">設定鎖屏介面的桌布</string>
+    <string name="desktop_title">桌面桌布</string>
+    <string name="desktop_sub">設定目前桌面背景桌布</string>
+    <string name="builtin_title">系統內建桌布</string>
+    <string name="builtin_sub_lock">選擇系統桌布設定為鎖屏桌布</string>
+    <string name="builtin_sub_desktop">選擇系統桌布設定為桌面桌布</string>
+    <string name="history_title">手動設定過的桌布</string>
+    <string name="history_sub_lock">手動設定過的桌布會出現在這裡，你也可以將相簿中的圖片設定為鎖屏桌布</string>
+    <string name="history_sub_desktop">手動設定過的桌布會出現在這裡，你也可以將相簿中的圖片設定為桌面桌布</string>
+    <string name="four_finger">四指橫劃切換鎖屏桌布</string>
+    <string name="four_finger_tip">你可以在鎖屏介面透過四指橫劃來切換鎖屏桌布</string>
+    <string name="auto_switch">自動更換鎖屏桌布</string>
+    <string name="auto_switch_tip">開啟後，系統將自動更換鎖屏桌布</string>
+    <string name="freq_title">桌布更換頻率</string>
+    <string name="freq_0">每次亮屏</string>
+    <string name="freq_15">15 分鐘</string>
+    <string name="freq_30">30 分鐘</string>
+    <string name="freq_60">1 小時</string>
+    <string name="freq_120">2 小時</string>
+    <string name="freq_240">4 小時</string>
+    <string name="freq_480">8 小時</string>
+    <string name="freq_1440">24 小時</string>
+    <string name="blur">桌面桌布模糊效果</string>
+    <string name="preview_title">桌布預覽</string>
+    <string name="use">設定</string>
+    <string name="add_wallpaper">新增桌布</string>
+    <string name="lock_set">鎖屏桌布設定成功</string>
+    <string name="desktop_set">桌面桌布設定成功</string>
+    <string name="set_failed">桌布設定失敗</string>
+    <string name="current_cannot_delete">目前的桌布不能被刪除</string>
+    <string name="reminder">提示</string>
+    <string name="stop_auto_msg">目前處於「自動更換桌布」模式，是否停止「自動模式」，並手動選擇桌布</string>
+    <string name="cancel">取消</string>
+    <string name="ok">確定</string>
+    <string name="builtin_empty">沒有內建桌布，請安裝附有桌布的主題</string>
+    <string name="crop_title">裁切</string>
+    <string name="crop_done">完成</string>
+    <string name="crop_failed">無法開啟這張圖片</string>
+    <string name="desc_selected">已選取</string>
+</resources>
