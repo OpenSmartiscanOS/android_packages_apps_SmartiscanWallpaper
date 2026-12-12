@@ -145,7 +145,8 @@ class PreviewActivity : BaseActivity() {
         val rh = root.height
         if (rw == 0 || rh == 0) return
         val top = header.bottom
-        val bottom = rh - stripBox.layoutParams.height
+        // A11 centres the frame between the title bar and a strip without navigation bar (it is hidden there)
+        val bottom = rh - d(STRIP_H)
         val fw = d(FRAME_W)
         val fh = d(FRAME_H)
         val fx = (rw - fw) / 2
